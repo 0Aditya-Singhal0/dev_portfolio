@@ -28,11 +28,77 @@
       content="Backend and AI systems engineered for real production constraints."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://as.radyanlab.com/" />
+    <link rel="canonical" href="https://as.radyanlab.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aditya Singhal",
+        "url": "https://as.radyanlab.com/",
+        "jobTitle": "Software Engineer",
+        "description": "Software engineer in Chennai building backend platforms, applied AI products, and autonomous-system software.",
+        "knowsAbout": ["Backend engineering", "Applied AI", "Autonomous systems", "Robotics"]
+      }
+    </script>
+    <style>
+      .crawl-fallback { max-width: 72rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; color: #11110f; background: #f4f4ef; font-family: system-ui, sans-serif; line-height: 1.6; }
+      .crawl-fallback a { color: inherit; text-underline-offset: .2em; }
+      .crawl-fallback__nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 5rem; font-weight: 600; }
+      .crawl-fallback__eyebrow { margin: 0 0 .75rem; color: #145df8; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      .crawl-fallback h1 { max-width: 12ch; margin: 0; font-size: clamp(2.75rem, 8vw, 5.5rem); line-height: .98; letter-spacing: -.055em; }
+      .crawl-fallback h2 { margin: 4rem 0 1rem; font-size: 1.75rem; letter-spacing: -.03em; }
+      .crawl-fallback__lede { max-width: 42rem; font-size: 1.15rem; }
+      .crawl-fallback__projects { display: grid; gap: 1rem; padding: 0; list-style: none; }
+      .crawl-fallback__projects li { padding: 1.25rem; border: 1px solid #cecec5; border-radius: 1rem; background: #fbfbf7; }
+      .crawl-fallback__projects h3 { margin: 0; font-size: 1.1rem; }
+      .crawl-fallback__projects p { margin: .5rem 0 0; color: #50514c; }
+      @media (prefers-color-scheme: dark) { .crawl-fallback { color: #eeeeea; background: #171715; } .crawl-fallback__projects li { border-color: #3e3e39; background: #20201d; } .crawl-fallback__projects p { color: #c4c4bd; } }
+    </style>
     <title>Aditya Singhal · Software Engineer</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="crawl-fallback">
+        <nav class="crawl-fallback__nav" aria-label="Primary navigation">
+          <a href="/projects">Projects</a>
+          <a href="/experience">Experience</a>
+          <a href="/about">About</a>
+          <a href="/Aditya-Singhal-Resume.pdf">Résumé</a>
+          <a href="mailto:aditya.singhal1909@gmail.com">Contact</a>
+        </nav>
+        <p class="crawl-fallback__eyebrow">Aditya Singhal · Software engineer</p>
+        <h1>Engineering systems built for the real world.</h1>
+        <p class="crawl-fallback__lede">I build backend platforms, applied AI products, and autonomous-system software. I turn prototypes into systems people can use.</p>
+        <p><a href="/projects">Explore selected work</a> or <a href="mailto:aditya.singhal1909@gmail.com">get in touch</a>.</p>
+
+        <section aria-labelledby="selected-work-title">
+          <h2 id="selected-work-title">Selected work</h2>
+          <ul class="crawl-fallback__projects">
+            <li>
+              <h3><a href="/projects/learning-media-compiler">Document-to-learning-media compiler</a></h3>
+              <p>A deterministic compiler that turns source documents into structured lessons, narrated video, slide decks, transcripts, and QA reports.</p>
+            </li>
+            <li>
+              <h3><a href="/projects/hashtic-autonomous-transit">HASHTIC autonomous transit stack</a></h3>
+              <p>Software architecture for a Personal Rapid Transit research program, spanning routing, motion planning, scheduling, telemetry, and embedded integration.</p>
+            </li>
+            <li>
+              <h3><a href="/projects/production-ai-media">Production AI media platform</a></h3>
+              <p>Reusable AI generation and delivery services for live campaigns, designed for unreliable venues, crowd spikes, and hard deadlines.</p>
+            </li>
+          </ul>
+          <p><a href="/projects">View all projects</a>.</p>
+        </section>
+
+        <section aria-labelledby="experience-title">
+          <h2 id="experience-title">Experience</h2>
+          <p>My work includes software architecture, live AI infrastructure, and autonomous transit research. The portfolio covers the decisions, constraints, and results behind each project.</p>
+          <p><a href="/experience">Read about my experience</a> or <a href="/about">learn more about me</a>.</p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,16 +1,16 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Download } from 'lucide-react'
 import { PageIntro } from '../components/PageIntro'
 import { experiences } from '../data/portfolio'
 
 export function ExperiencePage() {
   return <>
-    <PageIntro eyebrow="" title="Experience" aside={<a className="button button--quiet" href="/Aditya-Singhal-Resume.pdf" target="_blank" rel="noreferrer">View résumé <ArrowUpRight aria-hidden="true" /></a>}>
+    <PageIntro eyebrow="Experience" title="The résumé is the index. This is the story." aside={<a className="button button--quiet" href="/Aditya-Singhal-Resume.pdf" target="_blank" rel="noreferrer">Download résumé <Download aria-hidden="true" /></a>}>
       <p>What changed, what I owned, and how each environment shaped the engineer I am now.</p>
     </PageIntro>
     <section className="experience-page shell">
       <aside className="experience-nav" aria-label="Experience index">
         <span>Jump to</span>
-        {experiences.map((experience, index) => <a key={experience.company} href={'#role-' + index}>{experience.company.split(' · ')[0]}</a>)}
+        {experiences.map((experience, index) => <a key={experience.company} href={'#role-' + index}>{String(index + 1).padStart(2, '0')} {experience.company.split(' · ')[0]}</a>)}
       </aside>
       <div className="experience-stories">
         {experiences.map((experience, index) => <article id={'role-' + index} className="experience-story" key={experience.company}>

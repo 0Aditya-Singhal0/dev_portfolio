@@ -7,21 +7,20 @@ export function HomePage() {
   const selectedProjects = projects.slice(0, 3)
   return <>
     <section className="home-hero shell">
+      <div className="hero-wordmark" aria-hidden="true">Aditya.</div>
       <div className="home-hero__copy">
-        <h1>Backend, AI, and <em>robotics.</em></h1>
-        <p className="hero-lede">I'm Aditya Singhal. I build backend platforms for live events, applied AI tools, and software for autonomous transit research.</p>
-        <div className="availability"><i aria-hidden="true" />Open to software engineering roles <span><MapPin aria-hidden="true" />Dehradun, India</span></div>
+        <p className="hero-name">Hello, I'm Aditya Singhal</p>
+        <div className="availability"><i />Open to software engineering roles</div>
+        <h1>Engineering systems.<br /><em>Built for</em><br />the real world.</h1>
+        <p className="hero-lede">I build backend platforms, applied AI products, and autonomous-system software. I turn prototypes into systems people can use.</p>
         <div className="hero-actions">
           <a className="button button--primary" href="#selected-work">See selected work <ArrowDown aria-hidden="true" /></a>
           <a className="button button--quiet" href="mailto:aditya.singhal1909@gmail.com">Let's talk <ArrowUpRight aria-hidden="true" /></a>
         </div>
-        <Link className="hero-case" to="/projects/production-ai-media">
-          <span><strong>Production AI media platform</strong><small>Tagglabs · 40% lower latency across the media workflow</small></span>
-          <ArrowUpRight aria-hidden="true" />
-        </Link>
       </div>
       <figure className="hero-portrait">
-        <div className="hero-portrait__frame"><img src="/aditya-portrait.png" alt="Aditya Singhal" fetchPriority="high" /></div>
+        <div className="hero-portrait__frame"><img src="/aditya-portrait.png" alt="Aditya Singhal" fetchPriority="high" /><span className="portrait-index" aria-hidden="true">AS / 01</span></div>
+        <figcaption><span><MapPin aria-hidden="true" />Dehradun, India</span><span>Software engineer</span></figcaption>
       </figure>
     </section>
     <section className="proof-strip" aria-label="Selected career outcomes">
@@ -30,7 +29,7 @@ export function HomePage() {
         <div><b>100+</b><span>client projects contributed to</span></div>
         <div><b>40%</b><span>latency reduction</span></div>
         <div><b>6</b><span>engineers led</span></div>
-        <Link className="proof-context" to="/experience#role-1">Results from Tagglabs <ArrowUpRight aria-hidden="true" /></Link>
+        <Link className="proof-context" to="/experience">The work behind the numbers <ArrowUpRight aria-hidden="true" /></Link>
       </div>
     </section>
     <section id="selected-work" className="home-section shell">

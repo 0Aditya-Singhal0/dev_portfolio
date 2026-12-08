@@ -5,7 +5,7 @@ import { experiences } from '../data/portfolio'
 export function ExperiencePage() {
   return <>
     <PageIntro eyebrow="Experience" title="The résumé is the index. This is the story." aside={<a className="button button--quiet" href="/Aditya-Singhal-Resume.pdf" target="_blank" rel="noreferrer">Download résumé <Download aria-hidden="true" /></a>}>
-      <p>What changed, what I owned, and how each environment shaped the engineer I am now.</p>
+      <p>What I owned, what I learned, and how each role shaped the way I work.</p>
     </PageIntro>
     <section className="experience-page shell">
       <aside className="experience-nav" aria-label="Experience index">
@@ -27,6 +27,6 @@ export function ExperiencePage() {
         </article>)}
       </div>
     </section>
-    <section className="experience-cta shell"><p className="eyebrow">Talk through the work</p><h2>Need the technical version of any story?</h2><a href="mailto:aditya.singhal1909@gmail.com">Email Aditya <ArrowUpRight aria-hidden="true" /></a></section>
+    <section className="experience-cta shell"><p className="eyebrow">Talk through the work</p><h2>Want to talk through the technical details?</h2><a href="mailto:aditya.singhal1909@gmail.com">Email me <ArrowUpRight aria-hidden="true" /></a></section>
   </>
 }

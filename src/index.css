@@ -493,7 +493,7 @@ em { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-sp
 .home-evidence .proof-strip .shell > * { display: grid; align-content: start; justify-items: start; gap: 8px; min-height: 100px; padding-block: 20px; }
 .home-evidence .proof-strip b { margin: 0; font-variant-numeric: tabular-nums; }
 .logo-belt { overflow: clip; }
-.logo-track { display: flex; width: max-content; animation: logo-belt 44s linear infinite; }
+.logo-track { display: flex; width: max-content; animation: logo-belt 31s linear infinite; }
 .logo-belt--reverse .logo-track { animation-duration: 64s; animation-direction: reverse; }
 .logo-belt:hover .logo-track { animation-play-state: paused; }
 .logo-belt:has(a:focus-visible) .logo-track { animation: none; width: auto; }
@@ -501,8 +501,8 @@ em { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-sp
 .home-organizations li { width: clamp(145px, 16vw, 188px); padding-inline: 8px; }
 .home-organizations a { display: grid; justify-items: center; gap: 8px; padding-block: 4px; text-align: center; font-size: .8rem; }
 .home-organizations a:hover span:last-child { text-decoration: underline; text-underline-offset: .22em; }
-.home-organizations__art { display: grid; place-items: center; width: 124px; height: 64px; padding: 12px; background: #e8e5de; border-radius: 6px; }
-.home-organizations img { max-width: 100%; max-height: 40px; object-fit: contain; filter: grayscale(1); mix-blend-mode: multiply; }
+.home-organizations__art { display: grid; place-items: center; width: 124px; height: 64px; padding: 7px; background: #e8e5de; border-radius: 6px; }
+.home-organizations img { max-width: 100%; max-height: 50px; object-fit: contain; filter: grayscale(1); mix-blend-mode: multiply; }
 .home-technologies li { display: flex; align-items: center; gap: 8px; padding: 8px 18px; font-size: .85rem; white-space: nowrap; }
 .home-stack__icon { width: 20px; height: 20px; flex: none; background: currentColor; mask: center / contain no-repeat; }
 .logo-belt:has(a:focus-visible) ul[aria-hidden='true'] { display: none; }

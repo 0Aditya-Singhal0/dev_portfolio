@@ -129,7 +129,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'eysip-research-archive',
-    title: 'eYSIP robotics research archive',
+    title: 'e-Yantra swarm robotics archive',
     eyebrow: 'Robotics research · private repositories',
     period: '2022',
     status: 'Research archive',
@@ -192,7 +192,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'multi-agent-td3pg',
-    title: 'Multi-Agent TD3PG experiments',
+    title: 'Multi-Agent TD3PG for robot path planning',
     eyebrow: 'Reinforcement learning · private repository',
     period: '2022–2025',
     status: 'Research archive and revival',

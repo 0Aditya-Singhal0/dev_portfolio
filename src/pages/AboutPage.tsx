@@ -30,7 +30,7 @@ export function AboutPage() {
       </div>
     </section>
     <section className="research-note shell">
-      <div><span>RESEARCH NOTE / 01</span><h2>Four medical publications, with a clear boundary around the contribution.</h2></div>
+      <div><h2>Biostatistics and data visualization for four medical publications</h2></div>
       <p>Supported peer-reviewed medical research through biostatistical analysis and data visualization. The medical framing belonged to the clinical authors. My contribution was turning spreadsheet data into defensible calculations and figures.</p>
     </section>
     <section className="about-contact shell"><p className="eyebrow">Elsewhere</p><div><a href="https://github.com/0Aditya-Singhal0" target="_blank" rel="noreferrer">GitHub <ArrowUpRight aria-hidden="true" /></a><a href="https://www.linkedin.com/in/aditya-x-singhal/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" /></a><a href="mailto:aditya.singhal1909@gmail.com">Email <ArrowUpRight aria-hidden="true" /></a></div></section>

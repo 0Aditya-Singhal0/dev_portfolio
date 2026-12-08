@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowUpRight, Download, Menu, X } from 'lucide-react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Link, NavLink, useLocation, useNavigationType } from 'react-router-dom'
 import { ThemeControl } from './ThemeControl'
+import { projects } from '../data/portfolio'
 
 const navItems = [
   { to: '/projects', label: 'Projects' },
@@ -12,15 +13,29 @@ const navItems = [
 export function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const location = useLocation()
+  const navigationType = useNavigationType()
+  const positions = useRef(new Map<string, number>())
   const mainRef = useRef<HTMLElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    window.scrollTo({ top: 0 })
-    mainRef.current?.focus({ preventScroll: true })
-    const page = location.pathname === '/' ? 'Software engineer' : location.pathname.startsWith('/projects/') ? 'Project case study' : location.pathname.slice(1).replace('-', ' ')
+    const anchor = location.hash && document.getElementById(location.hash.slice(1))
+    if (anchor) {
+      anchor.scrollIntoView({ behavior: 'instant' })
+    } else if (navigationType !== 'REPLACE' || location.pathname !== '/projects') {
+      window.scrollTo({ top: navigationType === 'POP' ? positions.current.get(location.key) ?? 0 : 0, behavior: 'instant' })
+    }
+    if (navigationType !== 'REPLACE' || location.pathname !== '/projects') {
+      mainRef.current?.focus({ preventScroll: true })
+    }
+    const project = projects.find(({ slug }) => location.pathname === '/projects/' + slug)
+    const page = location.pathname === '/' ? 'Software engineer' : location.pathname.startsWith('/projects/') ? project?.title ?? 'Project not found' : location.pathname.slice(1).replace('-', ' ')
     document.title = `${page.charAt(0).toUpperCase() + page.slice(1)} | Aditya Singhal`
-  }, [location.pathname])
+    const savePosition = () => positions.current.set(location.key, window.scrollY)
+    savePosition()
+    window.addEventListener('scroll', savePosition, { passive: true })
+    return () => window.removeEventListener('scroll', savePosition)
+  }, [location.hash, location.key, location.pathname, navigationType])
 
   useEffect(() => {
     if (!open) return
@@ -47,7 +62,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <NavLink key={item.to} to={item.to} className={({ isActive }) => isActive ? 'active' : undefined}>{item.label}</NavLink>
           ))}
           <a className="nav-resume" href="/Aditya-Singhal-Resume.pdf" target="_blank" rel="noreferrer">
-            Résumé <Download aria-hidden="true" />
+            Résumé <ArrowUpRight aria-hidden="true" />
           </a>
         </nav>
         <div className="header-controls">

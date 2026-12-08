@@ -15,12 +15,13 @@ const organizations = [
 
 const technologyIcons = new Set([
   'python', 'typescript', 'fastapi', 'react', 'rabbitmq', 'celery', 'redis',
-  'mongodb', 'postgresql', 'mqtt', 'tensorflow', 'pytorch', 'ros', 'docker', 'cloudflare',
+  'mongodb', 'postgresql', 'emqx', 'tensorflow', 'pytorch', 'ros', 'docker', 'cloudflare',
   'huggingface', 'opencv', 'go', 'langchain', 'qdrant', 'weaviate',
 ])
 
 const technologies = [
   ...skillGroups.flatMap(({ items }) => items)
+    .map((name) => name === 'MQTT' ? 'EMQX' : name)
     .filter((name) => technologyIcons.has(name.toLowerCase()) || name === 'SUMO' || name === 'CARLA')
     .map((name) => ({ name, icon: name.toLowerCase() })),
   { name: 'Hugging Face', icon: 'huggingface' },
@@ -53,7 +54,7 @@ export function HomePage() {
     </section>
     <div className="home-evidence">
       <section className="home-credentials shell" aria-labelledby="organizations-title">
-        <h2 id="organizations-title">Organizations I’ve worked with</h2>
+        <h2 id="organizations-title">Where I’ve <em>worked.</em></h2>
         <div className="logo-belt">
           <div className="logo-track">
             {[false, true].map((duplicate) => (
@@ -82,7 +83,7 @@ export function HomePage() {
         </div>
       </section>
       <section className="home-credentials shell" aria-labelledby="technologies-title">
-        <h2 id="technologies-title">Technology stack</h2>
+        <h2 id="technologies-title">What I <em>build with.</em></h2>
         <div className="logo-belt logo-belt--reverse">
           <div className="logo-track">
             {[false, true].map((duplicate) => (

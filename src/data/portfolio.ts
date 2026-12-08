@@ -289,7 +289,7 @@ export const experiences: Experience[] = [
   {
     company: 'ITEL Foundation · IIT Madras Research Park',
     role: 'Project Associate',
-    period: 'May 2025–present',
+    period: 'May 2025–May 2026',
     location: 'Chennai, India',
     summary: 'I own software architecture across autonomous transit and education-focused AI products.',
     narrative: 'My work sits between research, product, and physical engineering. I turn constraints from Professor Ashok Jhunjhunwala and multidisciplinary teams into software architecture, simulations, control logic, and implementable interfaces.',

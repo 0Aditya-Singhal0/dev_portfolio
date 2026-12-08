@@ -5,7 +5,7 @@ import { experiences } from '../data/portfolio'
 export function ExperiencePage() {
   return <>
     <PageIntro eyebrow="Experience" title="The résumé is the index. This is the story." aside={<a className="button button--quiet" href="/Aditya-Singhal-Resume.pdf" target="_blank" rel="noreferrer">Download résumé <Download aria-hidden="true" /></a>}>
-      <p>What I owned, what I learned, and how each role shaped the way I work.</p>
+      <p>What I owned, what I learned, and how each environment shaped the engineer I am now.</p>
     </PageIntro>
     <section className="experience-page shell">
       <aside className="experience-nav" aria-label="Experience index">

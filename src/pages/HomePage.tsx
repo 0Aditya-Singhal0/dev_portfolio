@@ -11,7 +11,7 @@ export function HomePage() {
       <div className="home-hero__copy">
         <p className="hero-name">Hello, I'm Aditya Singhal</p>
         <div className="availability"><i />Open to software engineering roles</div>
-        <h1>Engineering systems.<br /><em>Built for</em><br />the real world.</h1>
+        <h1>Engineering systems. <span><em>Built for</em> the real world.</span></h1>
         <p className="hero-lede">I build backend platforms, applied AI products, and autonomous-system software. I turn prototypes into systems people can use.</p>
         <div className="hero-actions">
           <a className="button button--primary" href="#selected-work">See selected work <ArrowDown aria-hidden="true" /></a>
@@ -19,7 +19,7 @@ export function HomePage() {
         </div>
       </div>
       <figure className="hero-portrait">
-        <div className="hero-portrait__frame"><img src="/aditya-portrait.png" alt="Aditya Singhal" fetchPriority="high" /><span className="portrait-index" aria-hidden="true">AS / 01</span></div>
+        <div className="hero-portrait__frame"><img src="/aditya-portrait.png" alt="Aditya Singhal" fetchPriority="high" /></div>
         <figcaption><span><MapPin aria-hidden="true" />Dehradun, India</span><span>Software engineer</span></figcaption>
       </figure>
     </section>
@@ -47,7 +47,7 @@ export function HomePage() {
       </div>
       <Link className="text-cta" to="/projects">All projects <ArrowRight aria-hidden="true" /></Link>
     </section>
-    <section className="home-section home-section--dark">
+    <section className="home-section home-section--dark home-experience">
       <div className="shell">
         <div className="section-lead"><div><p className="eyebrow">Experience</p><h2>From research<br />to production.</h2></div><p>Software architecture, live AI infrastructure, and autonomous transit research.</p></div>
         <div className="experience-synopsis">

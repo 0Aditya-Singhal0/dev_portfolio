@@ -1,7 +1,35 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ProjectVisual } from '../components/ProjectVisual'
-import { experiences, projects } from '../data/portfolio'
+import { experiences, projects, skillGroups } from '../data/portfolio'
+
+const organizations = [
+  { name: 'ITEL Foundation', image: 'itel.png', url: 'https://itelfoundation.in/' },
+  { name: 'IIT Madras', image: 'iit-madras.png', url: 'https://www.iitm.ac.in/' },
+  { name: 'Tagglabs', image: 'tagglabs.svg', url: 'https://www.tagglabs.in/' },
+  { name: 'CAIR', image: 'cair.png', url: 'https://drdo.gov.in/' },
+  { name: 'DRDO', image: 'drdo.png', url: 'https://drdo.gov.in/' },
+  { name: 'e-Yantra', image: 'e-yantra.png', url: 'https://e-yantra.org/' },
+  { name: 'IIT Bombay', image: 'iit-bombay.png', url: 'https://www.iitb.ac.in/' },
+]
+
+const technologyIcons = new Set([
+  'python', 'typescript', 'fastapi', 'react', 'rabbitmq', 'celery', 'redis',
+  'mongodb', 'postgresql', 'mqtt', 'tensorflow', 'pytorch', 'ros', 'docker', 'cloudflare',
+  'huggingface', 'opencv', 'go', 'langchain', 'qdrant', 'weaviate',
+])
+
+const technologies = [
+  ...skillGroups.flatMap(({ items }) => items)
+    .filter((name) => technologyIcons.has(name.toLowerCase()) || name === 'SUMO' || name === 'CARLA')
+    .map((name) => ({ name, icon: name.toLowerCase() })),
+  { name: 'Hugging Face', icon: 'huggingface' },
+  { name: 'OpenCV', icon: 'opencv' },
+  { name: 'Go', icon: 'go' },
+  { name: 'LangChain', icon: 'langchain' },
+  { name: 'Qdrant', icon: 'qdrant' },
+  { name: 'Weaviate', icon: 'weaviate' },
+]
 
 export function HomePage() {
   const selectedProjects = projects.slice(0, 3)
@@ -23,15 +51,60 @@ export function HomePage() {
         <figcaption><span><MapPin aria-hidden="true" />Dehradun, India</span><span>Software engineer</span></figcaption>
       </figure>
     </section>
-    <section className="proof-strip" aria-label="Selected career outcomes">
-      <div className="shell">
-        <div><b>1M+</b><span>platform outputs supported</span></div>
-        <div><b>100+</b><span>client projects contributed to</span></div>
-        <div><b>40%</b><span>latency reduction</span></div>
-        <div><b>6</b><span>engineers led</span></div>
-        <Link className="proof-context" to="/experience">The work behind the numbers <ArrowUpRight aria-hidden="true" /></Link>
-      </div>
-    </section>
+    <div className="home-evidence">
+      <section className="home-credentials shell" aria-labelledby="organizations-title">
+        <h2 id="organizations-title">Organizations I’ve worked with</h2>
+        <div className="logo-belt">
+          <div className="logo-track">
+            {[false, true].map((duplicate) => (
+              <ul className="home-organizations" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+                {organizations.map(({ name, image, url }) => (
+                  <li key={name}>
+                    <a href={url} tabIndex={duplicate ? -1 : undefined}>
+                      <span className="home-organizations__art">
+                        <img src={'/marks/' + image} alt="" />
+                      </span>
+                      <span>{name}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="proof-strip" aria-label="Selected career outcomes">
+        <div className="shell">
+          <div><b>1M+</b><span>platform outputs supported</span></div>
+          <div><b>100+</b><span>client projects contributed to</span></div>
+          <div><b>40%</b><span>latency reduction</span></div>
+          <div><b>6</b><span>engineers led</span></div>
+        </div>
+      </section>
+      <section className="home-credentials shell" aria-labelledby="technologies-title">
+        <h2 id="technologies-title">Technology stack</h2>
+        <div className="logo-belt logo-belt--reverse">
+          <div className="logo-track">
+            {[false, true].map((duplicate) => (
+              <ul className="home-technologies" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+                {technologies.map(({ name, icon }) => (
+                  <li key={name}>
+                    {technologyIcons.has(icon) && (
+                      <span
+                        className="home-stack__icon"
+                        aria-hidden="true"
+                        style={{ maskImage: 'url(/marks/' + icon + '.svg)' }}
+                      />
+                    )}
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
     <section id="selected-work" className="home-section shell">
       <div className="section-lead"><div><p className="eyebrow">Selected work</p><h2>Built. Tested.<br /><em>Explained.</em></h2></div><p>Explore the architecture, decisions, and constraints behind my work. Each case study includes an interactive system model.</p></div>
       <div className="featured-projects">
@@ -70,4 +143,3 @@ export function HomePage() {
     </section>
   </>
 }
-

@@ -484,3 +484,34 @@ em { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-sp
   .home-experience .section-lead,
   .home-experience .experience-synopsis article { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
+
+.home-evidence { border-block: 1px solid var(--color-border); }
+.home-credentials { padding-block: 20px; }
+.home-credentials h2 { margin: 0 0 12px; font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -.02em; }
+.home-evidence .proof-strip .shell { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-evidence .proof-strip .shell > * { min-height: 100px; }
+.logo-belt { overflow: clip; }
+.logo-track { display: flex; width: max-content; animation: logo-belt 44s linear infinite; }
+.logo-belt--reverse .logo-track { animation-duration: 64s; animation-direction: reverse; }
+.logo-belt:hover .logo-track { animation-play-state: paused; }
+.logo-belt:has(a:focus-visible) .logo-track { animation: none; width: auto; }
+.home-organizations, .home-technologies { display: flex; flex: none; margin: 0; padding: 4px 0; list-style: none; }
+.home-organizations li { width: clamp(145px, 16vw, 188px); padding-inline: 8px; }
+.home-organizations a { display: grid; justify-items: center; gap: 8px; padding-block: 4px; text-align: center; font-size: .8rem; }
+.home-organizations a:hover span:last-child { text-decoration: underline; text-underline-offset: .22em; }
+.home-organizations__art { display: grid; place-items: center; width: 112px; height: 56px; padding: 8px; background: #f4f4ef; border-radius: 6px; }
+.home-organizations img { max-width: 100%; max-height: 40px; object-fit: contain; filter: grayscale(1); }
+.home-technologies li { display: flex; align-items: center; gap: 8px; padding: 8px 18px; font-size: .85rem; white-space: nowrap; }
+.home-stack__icon { width: 20px; height: 20px; flex: none; background: currentColor; mask: center / contain no-repeat; }
+.logo-belt:has(a:focus-visible) ul[aria-hidden='true'] { display: none; }
+.logo-belt:has(a:focus-visible) ul:not([aria-hidden]) { flex: 1; flex-wrap: wrap; }
+@keyframes logo-belt { to { transform: translateX(-50%); } }
+@media (max-width: 600px) {
+  .home-evidence .proof-strip .shell { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .logo-track { animation: none; width: auto; }
+  .logo-track ul[aria-hidden='true'] { display: none; }
+  .logo-track ul:not([aria-hidden]) { flex: 1; flex-wrap: wrap; }
+  .home-organizations li { width: max(33.333%, 112px); }
+}

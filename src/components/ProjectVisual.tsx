@@ -24,7 +24,7 @@ function TransitVisual() {
 }
 
 function QueueVisual() {
-  return <><div className="queue-top"><span>Live queue</span><b>14 req/s</b></div><div className="queue-lines">{[0,1,2,3,4].map((item) => <i key={item} style={{ '--i': item } as React.CSSProperties} />)}</div><div className="queue-workers">{['01','02','03'].map((item) => <span key={item}><i />worker {item}</span>)}</div></>
+  return <div className="media-flow"><span className="media-flow__source">Prompt</span><div className="media-flow__steps">{['Generate','Render','Deliver'].map((item) => <span key={item}>{item}</span>)}</div><div className="media-flow__outputs"><i /><i /><i /></div><span className="media-flow__caption">Campaign media pipeline</span></div>
 }
 
 function ProductVisual() {
@@ -40,5 +40,5 @@ function SwarmVisual() {
 }
 
 function HealthVisual() {
-  return <><div className="health-card"><span>TRIAGE / 04</span><h4>Check red flags before advice.</h4><div><i className="active"/><i/><i/><i/></div></div><div className="health-pulse"><i/><span>clinician review</span></div></>
+  return <><div className="health-card"><h4>Check red flags before advice.</h4><div><i className="active"/><i/><i/><i/></div></div><div className="health-pulse"><i/><span>clinician review</span></div></>
 }

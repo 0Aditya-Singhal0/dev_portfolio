@@ -66,8 +66,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'hashtic-autonomous-transit',
-    title: 'HASHTIC autonomous transit stack',
+    slug: 'autonomous-transit-stack',
+    title: 'Autonomous transit stack',
     eyebrow: 'Autonomous systems · private and organization repositories',
     period: '2025–present',
     status: 'Research and prototype',

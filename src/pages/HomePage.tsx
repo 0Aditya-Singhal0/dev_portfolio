@@ -38,10 +38,9 @@ export function HomePage() {
         {selectedProjects.map((project, index) => <Link className={'featured-project' + (index === 0 ? ' featured-project--lead' : '')} to={'/projects/' + project.slug} key={project.slug}>
           <ProjectVisual kind={project.visual} accent={project.accent} compact />
           <div className="featured-project__body">
-            <div className="featured-project__meta"><span>{String(index + 1).padStart(2, '0')} / {project.category}</span><span>{project.period} / {project.visibility}</span></div>
             <h3>{project.title}</h3><p>{project.summary}</p>
             <div className="featured-project__facts"><span>{project.role}</span><span>{project.stack.slice(0, 3).join(' · ')}</span></div>
-            <span className="card-link">Explore case study <ArrowUpRight aria-hidden="true" /></span>
+            <span className="card-link">View project <ArrowUpRight aria-hidden="true" /></span>
           </div>
         </Link>)}
       </div>
